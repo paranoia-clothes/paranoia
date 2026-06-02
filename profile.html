@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Профиль | PARANOIA</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%236B1FA8'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white'%3E%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="text-decoration: none;">PARANOIA</a>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="faq.html">FAQ</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="profile.html" class="active">Профиль</a>
+                <a href="cart.html">Корзина (<span id="cartCount">0</span>)</a>
+            </div>
+            <div class="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="profile-container" id="profileContainer"></div>
+    </main>
+
+    <div class="support-section">
+        <div class="support-container">
+            <div class="support-info">
+                <h3>💬 Служба поддержки</h3>
+                <p>С нами можно связаться тут ↓</p>
+                <div class="support-contacts">
+                    <div class="support-item">✉️ Email: <strong>paranoiahelpclothes@gmail.com</strong></div>
+                    <div class="support-item">💬 Чат: <strong>Напишите нам в Telegram или VK</strong></div>
+                </div>
+            </div>
+            <div class="social-links">
+                <h4>Наши официальные аккаунты</h4>
+                <div class="social-icons">
+                    <a href="https://t.me/paranoiaclothes" target="_blank" class="social-icon" data-social="tg">
+                        <img src="images/tg.png" alt="Telegram">
+                        <span>Telegram</span>
+                    </a>
+                    <a href="#" class="social-icon" data-social="tiktok" onclick="showComingSoon()">
+                        <img src="images/tiktok.png" alt="TikTok">
+                        <span>TikTok</span>
+                    </a>
+                    <a href="#" class="social-icon" data-social="instagram" onclick="showComingSoon()">
+                        <img src="images/instagram.png" alt="Instagram">
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://vk.com/club239243178" target="_blank" class="social-icon" data-social="vk">
+                        <img src="images/vk.png" alt="VK">
+                        <span>VK</span>
+                    </a>
+                    <a href="#" class="social-icon" data-social="pinterest" onclick="showComingSoon()">
+                        <img src="images/pinterest.png" alt="Pinterest">
+                        <span>Pinterest</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 PARANOIA. Все права защищены.</p>
+    </footer>
+
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="ageModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <h3 style="margin-bottom: 20px;">⚠️ Подтверждение возраста</h3>
+            <p style="margin-bottom: 20px;">Вам меньше 18 лет! Некоторые разделы сайта могут быть недоступны. Перепроверьте возраст.</p>
+            <div class="form-group">
+                <label>Введите дату рождения</label>
+                <input type="date" id="birthDate">
+            </div>
+            <button class="btn-primary" onclick="updateAge()" style="width: 100%;">Обновить возраст</button>
+            <button class="btn-secondary" onclick="closeAgeModal()" style="width: 100%; margin-top: 10px;">Закрыть</button>
+        </div>
+    </div>
+
+    <div class="modal" id="underagePaymentModal">
+        <div class="modal-content" style="max-width: 450px;">
+            <h3 style="margin-bottom: 20px;">🔞 Требуется подтверждение</h3>
+            <p style="margin-bottom: 20px;">Чтобы завершить оплату, позовите взрослых для подтверждения.</p>
+            <button class="btn-primary" onclick="closeUnderagePaymentModal()" style="width: 100%;">Понятно</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

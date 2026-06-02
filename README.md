@@ -1,2 +1,2 @@
-# paranoia
-shop
+# PARANOI.SHOP
+PARANOI.SHOP

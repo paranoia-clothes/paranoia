@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Корзина | PARANOIA</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%236B1FA8'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white'%3E%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .promo-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .promo-input {
+            flex: 1;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(169, 31, 192, 0.3);
+            border-radius: 12px;
+            color: white;
+            font-family: 'Anonymous Pro', monospace;
+            font-size: 0.95em;
+        }
+        .promo-btn {
+            background: linear-gradient(135deg, #6B1FA8, #A91FC0);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            font-family: 'Anonymous Pro', monospace;
+            font-weight: 700;
+        }
+        .promo-message {
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+        .promo-message.success {
+            color: #00ff88;
+        }
+        .delivery-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .delivery-section h4 {
+            margin-bottom: 15px;
+            color: #A91FC0;
+        }
+        .delivery-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(169, 31, 192, 0.3);
+            border-radius: 12px;
+            color: white;
+            font-family: 'Anonymous Pro', monospace;
+            margin-bottom: 10px;
+        }
+        .delivery-text {
+            font-size: 0.85em;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">PARANOIA</a>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="faq.html">FAQ</a>
+                <a href="reviews.html">Отзывы</a>
+                <a href="profile.html">Профиль</a>
+                <a href="cart.html" class="active">Корзина</a>
+            </div>
+            <div class="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="cart-container" id="cartContainer"></div>
+    </main>
+
+    <div class="support-section">
+        <div class="support-container">
+            <div class="support-info">
+                <h3>💬 Служба поддержки</h3>
+                <p>С нами можно связаться тут ↓</p>
+                <div class="support-contacts">
+                    <div class="support-item">✉️ Email: <strong>paranoiahelpclothes@gmail.com</strong></div>
+                    <div class="support-item">💬 Чат: <strong>Напишите нам в Telegram или VK</strong></div>
+                </div>
+            </div>
+            <div class="social-links">
+                <h4>Наши официальные аккаунты</h4>
+                <div class="social-icons">
+                    <a href="https://t.me/paranoiaclothes" target="_blank" class="social-icon">
+                        <img src="images/tg.png" alt="Telegram">
+                        <span>Telegram</span>
+                    </a>
+                    <a href="#" class="social-icon" onclick="showComingSoon()">
+                        <img src="images/tiktok.png" alt="TikTok">
+                        <span>TikTok</span>
+                    </a>
+                    <a href="#" class="social-icon" onclick="showComingSoon()">
+                        <img src="images/instagram.png" alt="Instagram">
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://vk.com/club239243178" target="_blank" class="social-icon">
+                        <img src="images/vk.png" alt="VK">
+                        <span>VK</span>
+                    </a>
+                    <a href="#" class="social-icon" onclick="showComingSoon()">
+                        <img src="images/pinterest.png" alt="Pinterest">
+                        <span>Pinterest</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 PARANOIA. Все права защищены.</p>
+    </footer>
+
+    <div class="modal" id="paymentModal">
+        <div class="modal-content" style="max-width: 450px;">
+            <span class="modal-close" onclick="closePaymentModal()">&times;</span>
+            <div style="padding: 20px;">
+                <h3 style="margin-bottom: 20px;">💳 Оформление заказа</h3>
+                <div id="paymentDetails"></div>
+                <div class="form-group">
+                    <label>Способ оплаты</label>
+                    <select id="paymentMethod">
+                        <option value="card">💳 Банковская карта (Мир, Visa, Mastercard)</option>
+                        <option value="mir">💳 Карта МИР</option>
+                        <option value="sbp">📱 СБП (Система быстрых платежей)</option>
+                        <option value="qrcode">📱 QR-код</option>
+                        <option value="phone">📱 С мобильного телефона</option>
+                        <option value="crypto">🪙 Криптовалюта</option>
+                    </select>
+                </div>
+                <div id="qrCodeContainer" style="text-align: center; display: none;">
+                    <div style="background: white; padding: 15px; border-radius: 15px; display: inline-block;">
+                        <div style="width: 150px; height: 150px; background: #000; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
+                            <span style="color: white; font-size: 0.8em;">QR-код для оплаты</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 10px; font-size: 0.8em;">Отсканируйте QR-код в приложении банка</p>
+                </div>
+                <button class="btn-primary" onclick="processPayment()" style="width: 100%; margin-top: 20px;">Подтвердить оплату</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="underagePaymentModal">
+        <div class="modal-content" style="max-width: 450px;">
+            <h3 style="margin-bottom: 20px;">🔞 Требуется подтверждение</h3>
+            <p style="margin-bottom: 20px;">Чтобы завершить оплату, позовите взрослых для подтверждения.</p>
+            <button class="btn-primary" onclick="closeUnderagePaymentModal()" style="width: 100%;">Понятно</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
