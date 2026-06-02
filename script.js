@@ -513,9 +513,35 @@ function showProductModal(productId) {
     const modalBody = document.getElementById('modalBody');
     const productRating = product.rating || 0;
     const stars = '★'.repeat(Math.round(productRating)) + '☆'.repeat(5 - Math.round(productRating));
+    
+    // Получаем все изображения для карусели
+    const images = getProductImages(product);
+    
+    // Создаем HTML для фото (всегда делаем карусель, даже если 1 фото)
+    let imageHtml = '';
+    if (images.length === 1) {
+        imageHtml = `<img src="${images[0]}" alt="${escapeHtml(product.name)}" class="single-product-img" style="width:100%; height:100%; object-fit:contain;">`;
+    } else {
+        const imagesJson = JSON.stringify(images).replace(/'/g, '&#39;');
+        imageHtml = `
+            <div class="image-carousel image-carousel--modal" data-images='${imagesJson}'>
+                <div class="carousel-container" style="height: 450px;">
+                    <img src="${images[0]}" alt="${escapeHtml(product.name)}" class="carousel-main-img" style="width:100%; height:100%; object-fit:contain;">
+                </div>
+                <div class="carousel-nav">
+                    <button type="button" class="carousel-btn carousel-prev" aria-label="Предыдущее фото">‹</button>
+                    <span class="image-counter">1 / ${images.length}</span>
+                    <button type="button" class="carousel-btn carousel-next" aria-label="Следующее фото">›</button>
+                </div>
+            </div>
+        `;
+    }
+    
     modalBody.innerHTML = `
         <div class="modal-body">
-            <div class="modal-image">${renderImageCarousel(product, 'modal')}</div>
+            <div class="modal-image">
+                ${imageHtml}
+            </div>
             <div class="modal-details">
                 <h2>${escapeHtml(product.name)}</h2>
                 <div class="modal-price">${product.priceRub.toLocaleString()} ₽</div>
@@ -548,7 +574,12 @@ function showProductModal(productId) {
             </div>
         </div>
     `;
-    initImageCarousels(modalBody);
+    
+    // Инициализируем карусель если нужно
+    if (images.length > 1) {
+        initImageCarousels(modalBody);
+    }
+    
     modal.style.display = 'flex';
     
     setTimeout(() => {
